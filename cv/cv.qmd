@@ -1,0 +1,59 @@
+---
+title: ""
+lang: fr
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 2.2cm
+      y: 2cm
+    fontsize: 11pt
+    mainfont: "New Computer Modern"
+    include-in-header:
+      - text: |
+          #let sec(t) = {
+            v(1em)
+            text(size: 12pt, weight: "bold", smallcaps(t))
+            v(-0.55em)
+            line(length: 100%, stroke: 0.5pt)
+            v(0.15em)
+          }
+          #let entry(date, title, org) = block(below: 0.7em, breakable: false)[
+            #grid(
+              columns: (4cm, 1fr), column-gutter: 0.5em,
+              [#date],
+              [*#title*#if org != "" [ \ #emph(org)]],
+            )
+          ]
+---
+
+```{=typst}
+#set page(numbering: none)
+#align(center)[
+  #text(size: 20pt, weight: "bold", tracking: 0.12em)[ALEXIS RONDEAU]
+  #v(0.1em)
+  8636, 20#super[e] Avenue, Saint-Georges (Québec) G6A 1M1 \
+  581 761-0271 #h(0.4em)·#h(0.4em) #link("mailto:arondeau2511@gmail.com")[arondeau2511\@gmail.com]
+]
+
+#sec("Formation académique")
+#entry("2026 – En cours", "Maîtrise en Études internationales – Diplomatie", "Université Laval")
+#entry("2024 – En cours", "Microprogramme en langue portugaise", "Université Laval")
+#entry("2023 – 2026", "Baccalauréat intégré en affaires publiques et relations 
+internationales", "Université Laval")
+#entry("2025", "Attestation d’études politiques (AEP)", "Sciences Po Lyon")
+#entry("2021 – 2023", "Sciences humaines – Enjeux et défis mondiaux", "Cégep Beauce-Appalaches")
+
+#sec("Expériences de travail")
+#entry("Juin 2024 – août 2026", "Ouvrier agricole", "Ferme Palait, Saint-Côme-Linière")
+#entry("Mai 2022 – févr. 2024", "Surveillant de plateaux sportifs", "Service des loisirs et de la culture, Ville de Saint-Georges")
+#entry("Mai 2021 – mai 2022", "Responsable désinfection et nettoyage de chambres à peinture", "Manac inc., Saint-Georges")
+
+#sec("Autres expériences pertinentes")
+#entry("2026", "Simulation francophone des Nations Unies à l’Université Laval (SiFNUUL)", "")
+#entry("2025", "Session à l’étranger", "Sciences Po Lyon")
+#entry("2018", "Échange linguistique de 5 semaines à Murcia, Espagne", "Colegio Jesús-María Nuestra Señora de la Fuensanta")
+
+#sec("Langues parlées et écrites")
+*Français* : natif #h(0.8em)·#h(0.8em) *Anglais* : avancé #h(0.8em)·#h(0.8em) *Portugais* : intermédiaire #h(0.8em)·#h(0.8em) *Espagnol* : débutant
+```
