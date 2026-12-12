@@ -1,0 +1,176 @@
+---
+title: "Égalité entre groupes et violence politique"
+subtitle: "Analyse quantitative sur les États"
+author:
+  - name: "Alexis Rondeau"
+    affiliation: "Université Laval"
+    email: "arondeau2511@gmail.com"
+date: today
+date-format: "D MMMM YYYY"
+lang: fr
+abstract: |
+  Ce projet de recherche vise à répondre à la question suivante : les inégalités entre groupes sociaux causent-elles plus de violence politique au sein d'un État ? Pour ce faire, des données issues de V-Dem et de QoG ont été extraites. Les deux modèles de régression utilisés trouvent un effet significatif de l'égalité entre groupes sur la violence politique. Davantage de travaux sur la question restent tout de même nécessaires.
+bibliography: references.bib
+
+format:
+  html:
+    toc: false
+    number-sections: true
+    page-layout: article
+    embed-resources: true
+    code-fold: true
+    code-summary: "Code"
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+        <style>
+          main.content { max-width: 44rem; margin-left: auto; margin-right: auto; }
+          body {
+            font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            color: #1a1a1a;
+            font-size: 1.05rem;
+            line-height: 1.7;
+          }
+          p { text-align: justify;}
+          /* Titre */
+          #title-block-header { text-align: center; margin: 2rem 0 1.5rem; }
+          #title-block-header * { text-align: center; }
+          h1.title { font-family: 'Inter', system-ui, sans-serif; font-size: 1.9rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.4rem; }
+          .subtitle { font-style: italic; font-size: 1.1rem; color: #444; margin-bottom: 1rem; }
+          .quarto-title-meta { display: flex !important; flex-direction: column; align-items: center; gap: 0.1rem; border: none; margin: 0; padding: 0; }
+          .quarto-title-meta > div { padding: 0; border: none; margin: 0; }
+          .quarto-title-meta-heading { display: none; }
+          .quarto-title-meta-contents, .quarto-title-meta-contents p { margin: 0; font-size: 0.95rem; }
+          .quarto-title-author-name { font-weight: 600; }
+          /* Résumé */
+          #title-block-header .abstract { margin: 1.5rem 0 0.5rem; padding: 0; font-size: 0.95rem; }
+          #title-block-header .abstract * { text-align: justify; }
+          .abstract .block-title, .abstract-title { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; text-align: left !important; margin-bottom: 0.3rem; }
+          .keywords { font-size: 0.9rem; text-align: left; }
+          .keywords .block-title { display: inline; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 0.4rem; }
+          .keywords p { display: inline; font-style: italic; }
+          /* Sections */
+          h2, h3 { font-family: 'Inter', system-ui, sans-serif; color: #111; }
+          h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2.4rem; }
+          h3 { font-size: 1.02rem; font-weight: 600; margin-top: 1.5rem; }
+          .header-section-number { margin-right: 0.4rem; }
+          /* Tableaux et figures */
+          table { font-size: 0.92rem; border-top: 2px solid #111; border-bottom: 2px solid #111; margin: 1.2rem auto; }
+          thead { border-bottom: 1px solid #111; background: none; }
+          th, td { border: none !important; padding: 0.35rem 0.8rem; }
+          caption, figcaption, .figure-caption { font-size: 0.88rem; color: #333; text-align: left; }
+          a { color: #1a4fa0; text-decoration: none; }
+          a:hover { text-decoration: underline; }
+          blockquote { border-left: 2px solid #999; padding-left: 1rem; color: #333; }
+        </style>
+ 
+---
+
+# Question de recherche et hypothèse
+
+## Question de recherche
+
+Les inégalités entre groupes sociaux causent-elles plus de violence politique au sein d'un État?
+
+## Revue de la littérature
+
+La relation entre les inégalités et la présence de violence dans un État, a été analysée par la littérature. Pendant longtemps, elle s'est penchée sur les inégalités entre individus, aussi appelées inégalités verticales. Les travaux se basaient sur des mesures comme le coefficient de Gini, le taux de pauvreté, etc. La plupart des travaux actuels remettent en cause l'effet des inégalités entre personnes sur les conflits. [@ostby_inequality_2013] [@hillesund_horizontal_2018]. Cependant, certaines études récentes ont quand même trouvé des liens entre ces variables [@roe_political_2011]. @farzanegan_internet_2026, par exemple, trouvent une association, qui serait amplifiée par le taux d'accès à internet. 
+
+Toutefois, la plupart des auteurs s'accordent sur le fait que les inégalités entre groupes, aussi appelées inégalités horizontales, auraient plus d'impact sur la présence de violence politique. Contrairement aux inégalités verticales, qui sont principalement socioéconomiques, les horizontales prennent en compte plus de facteurs. Elles prennent aussi en compte les inégalités culturelles et politiques entre les groupes [@brown_horizontal_2010]. Ces facteurs peuvent être sources de tension entre ceux-ci. L'identité partagée, accompagnée de la frustration collective, peut alors devenir un facteur pouvant favoriser la mobilisation, lorsqu'il y a la présence d'une opportunité [@ellingsen_colorful_2000]. La perception de l'inégalité, par les groupes, devient donc un facteur important dans la présence ou non de mobilisation [@brown_horizontal_2010] [@hillesund_horizontal_2018]. Ce mécanisme permet d'expliquer pourquoi de telles inégalités peuvent mener à plus de conflictualité et de violence politique au sein de l'État.
+
+Le lien semble confirmé par une bonne partie de la littérature scientifique. @ostby_polarization_2008 trouve un lien significatif entre inégalités horizontales et risque de conflits civils violents. Cela est confirmé par sa revue de littérature, qui fait ressortir un lien similaire sur la violence politique, tout en reconnaissant la nécessité de poursuivre la recherche sur cette question [@ostby_inequality_2013]. @hillesund_horizontal_2018, dans la même lignée, identifient un effet sur les conflits armés en révisant la littérature. @houle_inequality_2022, de leur côté, vont plus loin en inspectant l'effet des inégalités horizontales sur diverses variables de stabilité et de violence politique. Le lien présenté est robuste pour les émeutes, les révolutions et les manifestations antigouvernementales, alors qu'il ne semble pas affecter significativement le risque d'assassinats, de grèves et de guérillas.
+
+En conclusion, le lien entre les inégalités verticales et la présence de violence politique reste incertain. Cependant, la plupart des auteurs reconnaissent que les inégalités entre groupes sont associées à une plus grande propension au conflit et à l'usage de violence politique. C'est donc cette relation qui sera examinée dans ce travail de recherche.
+
+## Hypothèse
+
+La revue de littérature permet d'émettre l'hypothèse suivante :
+
+H1 : Les États qui ont plus d'égalité entre groupes sont moins à risque de violence politique.
+
+En opposition à cela, l'hypothèse nulle est donc :
+
+H0 : L'égalité entre groupes n'affecte pas le risque de violence politique dans les États.
+
+## Outils de recherche documentaire
+
+Plusieurs outils ont servi lors de cette section. D’abord, l’outil *Consensus*, fourni par l’Université Laval, a été utilisé. Il s’agit d’une intelligence artificielle (IA) qui se base uniquement sur des articles scientifiques pour répondre à une question de recherche. Il a été utile pour repérer une liste d'articles initiaux, en plus d’avoir un bref aperçu de la littérature. Ces articles repérés par l’IA, desquels d’autres articles pertinents ont pu être trouvés, ont servi de base à la revue, sans en constituer l'entièreté.
+
+Ensuite, le moteur de recherche *Google Scholar* a servi à la recherche documentaire. Plusieurs articles ont été repérés sur celui-ci.
+
+Finalement, l’outil *Zotero* sert à stocker et organiser les différents articles repérés lors de la recherche. Cet outil permet aussi d’exporter les citations de ces mêmes articles, pour en faire une bibliographie dans le style désiré, ce qui a été fait lors de cette étape.
+
+
+# Collecte de données
+
+## Outil de collecte
+
+Lors de cette recherche, il n'a pas été nécessaire de faire la collecte de données de manière autonome. En effet, plusieurs bases de données en libre accès existent qui permettent de répondre à la question de manière fiable. L'outil @noauthor_demscore_nodate a été utilisé pour aller chercher les données désirées. Il donne accès à des données de plusieurs bases de données réputées et permet d'obtenir un dataset avec les variables sélectionnées seulement. Les données sélectionnées viennent de deux bases de données. La première est *V-Dem* et la seconde est *Quality of Governance*. Ce sont deux bases de données qui sont connues et réputées dans le milieu académique, en plus d'être en libre accès.
+
+Cet outil a été retenu, car il permet d'extraire des variables de plusieurs bases de données de qualité. Il permet d'obtenir un jeu de données qui comprend seulement les variables désirées, aux années souhaitées. Cette fonctionnalité évite donc de devoir uniformiser soi-même les différentes données, ce qui économise beaucoup de temps. L'outil est issu du monde académique, découlant d'une initiative entre plusieurs universités suédoises, en plus d'être gratuit et simple d'utilisation.
+
+## Description des données
+
+Les données choisies datent toutes de 2024, ce qui était la date la plus récente disponible pour les trois variables.
+
+La première variable choisie, qui sert de X, est nommée **v2x_egal**. Il s'agit d'une variable qui mesure si le principe égalitaire est atteint dans un État. Pour ce faire, elle mesure si les droits et libertés des individus sont protégés de manière égale au sein de tous les groupes sociaux, si les ressources sont réparties équitablement entre tous les groupes sociaux et si l’accès au pouvoir est réparti de manière égale selon le genre, la catégorie socio-économique et le groupe social [@coppedge_v-dem_2026]. La variable prend donc en compte plusieurs types d'inégalités entre groupes et est donc un choix pertinent pour servir de mesure des inégalités horizontales. Il s'agit d'une variable qui va de 0, qui représente une très forte inégalité, à 1, qui représente une égalité forte.
+
+La seconde, qui sert de Y, est la variable **v2caviol**. Elle mesure la fréquence à laquelle la violence est utilisée à des fins politiques par des acteurs non étatiques. La variable va de -3,43, qui représente aucun usage de violence politique, à 4,32, qui représente un usage fréquent de celle-ci, tandis qu'autour de 0 on trouve de la violence politique occasionnelle [@coppedge_v-dem_2026]. Elle permet donc directement d'analyser le niveau de violence politique dans l'État.
+
+La troisième, qui servira de contrôle, est **wdi_gdpcapcon2015**. Il s'agit simplement du PIB par habitant en dollars constants de 2015 [@teorell_quality_2026]. Cette donnée a été choisie pour s'assurer de prendre en compte le fait que les pays les plus pauvres ont tendance à être plus violents [@crutchfield_poverty_2003]. Cette variable, si elle n'est pas contrôlée, pourrait donc biaiser la relation entre nos deux autres variables. 
+
+# Analyse et visualisation des données
+
+## Outil d'analyse
+
+Pour analyser les données, c'est le logiciel *R* qui a été utilisé. Les packages *ggplot2* et *modelsummary* ont également été utilisés. *R* est un langage de programmation qui permet d'effectuer des analyses de données. *ggplot2* permet de faciliter la création de graphiques et de les rendre plus esthétiques, tandis que *modelsummary* permet de créer des tableaux de régression. Ces outils ont donc été utilisés pour calculer les régressions linéaires, en plus de produire les graphiques qui suivent et le tableau de régression. Dans un souci de transparence et de réplicabilité, le code *R* de cette étude, ainsi que les données utilisées, sont disponibles sur le dépôt [*GitHub*](https://github.com/arondeau2511/arondeau2511.github.io/commits/main/) de ce projet, sous le commit : "ajout du travail de session".
+
+## Résultats
+
+| | Modèle 1 | Modèle 2 (+ PIB/Habitant) |
+|:---------------------------|:----------:|:----------:|
+| Constante | 1,573\*\*\* | 3,363\*\*\* |
+| | (0,308) | (0,621) |
+| Égalitarisme (V-Dem) | −3,555\*\*\* | −2,296\*\*\* |
+| | (0,480) | (0,603) |
+| PIB/hab. (log, 2015) | | −0,292\*\* |
+| | | (0,089) |
+| | | |
+| N | 159 | 159 |
+| R² | 0,259 | 0,307 |
+| R² ajusté | 0,254 | 0,298 |
+
+: Régressions linéaires : violence politique {#tbl-reg}
+
+*Erreurs-types entre parenthèses. + p < 0,1, \* p < 0,05, \*\* p < 0,01, \*\*\* p < 0,001.*
+
+Dans les deux modèles, les résultats montrent une relation négative statistiquement significative bien en dessous du seuil de 5 %. Dans le modèle 1, une hausse de 0,1 dans le score d'égalité entre groupes de V-Dem entraîne une baisse de 0,3555 dans l'échelle de violence politique. Dans le modèle 2, lorsqu'on contrôle pour le PIB par habitant, l'effet diminue. Pour la même hausse dans le score d'égalité, la diminution est de 0,2296. Cela veut donc dire que le PIB par habitant expliquait une partie de la violence politique. Le R² est de 0,259 dans le modèle 1, ce qui veut dire que l'égalité n'explique que 26 % de la variance. Le modèle 2, quant à lui, a un R² de 0,307. Il explique donc autour de 31 % de la variance de la violence.
+
+![](graphique_1.png)
+
+![](graphique_2.png)
+
+Ces résultats veulent donc dire qu'il y a bel et bien une corrélation entre l'égalité entre groupes et la violence politique. L'hypothèse H1 : « Les États qui ont plus d'égalité entre groupes sont moins à risque de violence politique » semble donc confirmée. Cependant, il y a quelques limites à cette étude. D'abord, il n'y a que 159 observations. Certains pays avaient des données manquantes, ce qui veut dire qu'ils n'ont pas été pris en compte dans les résultats. Ces observations manquantes auraient pu influencer les résultats. De plus, le modèle pourrait être étendu avec davantage de variables de contrôle, qui pourraient augmenter le pouvoir explicatif du modèle. 
+
+
+# Discussion
+
+## Choix des outils
+
+Le choix des outils a été motivé par plusieurs raisons. Il s'est basé sur les critères de l'ouvrage *Outils de recherche en sciences sociales numériques* [@bibeau-gagnon_outils_2026]. Ce sont les suivants : l'accessibilité, l'existence d’une communauté active, la popularité dans la discipline, la compatibilité avec d’autres outils, la transparence et la réplicabilité, l'adaptabilité et la flexibilité.
+
+L'accessibilité est, sans aucun doute, le critère qui a le plus motivé le choix des outils. En effet, ceux sélectionnés sont tous gratuits, à l'exception de *Consensus*. Cependant, en tant qu'étudiant de l'Université Laval, un accès gratuit nous est accordé. Néanmoins, la recherche aurait très bien pu être faite sans cet outil, qui aide surtout a gagner du temps au début de la revue de littérature.
+
+L'existence d'une grande communauté a été moins pertinente puisque je n'ai pas eu besoin de soutien pour comprendre les outils. Je connaissais déjà suffisamment ceux que j'ai utilisés.
+
+Pour ce qui est de la popularité dans le champ, *R* est un logiciel populaire en sciences sociales et les bases de données choisies sont également bien connues au sein du domaine.
+
+Au niveau de la compatibilité, les outils fonctionnent bien entre eux. Pour la littérature, *Consensus* peut repérer les sources, *Zotero* peut les stocker, les organiser, puis les exporter en fichier bib. Ce fichier peut ensuite être intégré dans le travail, fait dans un fichier *quarto*. Pour l'analyse, *Demscore* exporte les données en csv, qui peuvent ensuite être lues et analysées par le logiciel *R*.
+
+La transparence et la réplicabilité ont aussi guidé le choix des outils. Lorsque c'était possible, les alternatives qui étaient des logiciels libres avec code source ouvert ont été choisies. C'est le cas de *Zotero* et de *R*. Les données viennent aussi de bases de données accessibles à tous. Dans un souci de transparence et de réplicabilité, les données exactes utilisées et les codes *R* sont disponibles dans le dépôt [*GitHub*](https://github.com/arondeau2511/arondeau2511.github.io/commits/main/), sous le commit "ajout du travail de session". Pour la transparence, il est aussi important de mentionner que l'IA générative *Claude* a été utilisée dans ce travail. Elle a servi à générer des codes *R* pour faire les graphiques et le tableau de régression. Cependant, les codes ont été vérifiés, à la main, pour s'assurer de leur fiabilité. Elle a aussi servi dans la correction du projet.
+
+
+Finalement, les outils choisis sont aussi flexibles et adaptables : en effet, il serait possible de reprendre les mêmes outils pour faire une toute autre recherche, ou pour modifier celle-ci. Outre les bases de données qui pourraient être changées selon le besoin, les outils utilisés peuvent tous resservir à l'avenir. 
+
+# Références {.unnumbered}
